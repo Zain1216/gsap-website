@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Geometry Odyssey | Three.js & GSAP</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <!-- WebGL Background Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader-content">
+            <div class="loader-ring">
+                <span></span>
+            </div>
+            <div class="loader-text">Initializing Shape Engine...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-shapes"></i></span>
+            <span class="logo-text">GEOMETRY<span class="highlight">ODYSSEY</span></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#lab" class="nav-link">Laboratory</a>
+            <a href="#customizer" class="nav-link">Customizer</a>
+            <a href="#kinetic" class="nav-link">Kinetic Grid</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn btn-primary btn-sm btn-explore" onclick="document.getElementById('lab').scrollIntoView({behavior: 'smooth'})">
+                Explore Lab <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN SECTIONS CONTAINER -->
+    <main class="content-container">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-content">
+                <div class="badge animate-fade">GSAP & THREE.JS EXPERIENCE</div>
+                <h1 class="hero-title animate-title">
+                    Enter the Realm of <br>
+                    <span class="gradient-text">3D Geometry</span>
+                </h1>
+                <p class="hero-subtitle animate-fade-delay">
+                    Interact, morph, and customize mathematical shapes in real-time. Witness the synergy of fluid WebGL rendering and advanced GSAP orchestrations.
+                </p>
+                <div class="hero-cta animate-fade-delay">
+                    <a href="#lab" class="btn btn-gradient">Enter Laboratory</a>
+                    <a href="#kinetic" class="btn btn-outline">Kinetic Wave</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+                <span class="scroll-text">Scroll to Discover</span>
+            </div>
+        </section>
+
+        <!-- 2. SHAPE LABORATORY SECTION -->
+        <section id="lab" class="section lab-section">
+            <div class="section-grid">
+                <!-- Empty placeholder cell that lets the fixed 3D scene show behind / next to content on wide screens -->
+                <div class="canvas-visual-column"></div>
+                
+                <!-- Lab Controls Column -->
+                <div class="controls-column">
+                    <div class="section-header">
+                        <span class="section-number">01</span>
+                        <h2>Shape Laboratory</h2>
+                        <p class="section-desc">Select a primary geometry to load into the primary test chamber. Observe the mathematical complexity and physical dimensions.</p>
+                    </div>
+
+                    <!-- Shape Picker Grid -->
+                    <div class="shape-picker">
+                        <button class="shape-btn active" data-shape="torusKnot">
+                            <span class="btn-icon"><i class="fa-solid fa-wind"></i></span>
+                            <span class="btn-name">Torus Knot</span>
+                        </button>
+                        <button class="shape-btn" data-shape="icosahedron">
+                            <span class="btn-icon"><i class="fa-solid fa-gem"></i></span>
+                            <span class="btn-name">Icosahedron</span>
+                        </button>
+                        <button class="shape-btn" data-shape="torus">
+                            <span class="btn-icon"><i class="fa-solid fa-circle-dot"></i></span>
+                            <span class="btn-name">Torus</span>
+                        </button>
+                        <button class="shape-btn" data-shape="cube">
+                            <span class="btn-icon"><i class="fa-solid fa-cube"></i></span>
+                            <span class="btn-name">Hypercube</span>
+                        </button>
+                        <button class="shape-btn" data-shape="sphere">
+                            <span class="btn-icon"><i class="fa-solid fa-globe"></i></span>
+                            <span class="btn-name">Geosphere</span>
+                        </button>
+                        <button class="shape-btn" data-shape="cylinder">
+                            <span class="btn-icon"><i class="fa-solid fa-database"></i></span>
+                            <span class="btn-name">Cylinder</span>
+                        </button>
+                    </div>
+
+                    <!-- Selected Shape Info Card -->
+                    <div class="glass-card info-card" id="shape-info-card">
+                        <div class="card-glow"></div>
+                        <h3 class="card-title" id="info-title">Torus Knot</h3>
+                        <div class="shape-formula" id="info-formula">T<sub>p,q</sub>(θ) = ((R + r cos qθ) cos pθ, (R + r cos qθ) sin pθ, r sin qθ)</div>
+                        <p class="card-text" id="info-desc">
+                            A torus knot is a knot that lies on the surface of a torus in three-dimensional space. Characterized by winding numbers p and q, it creates complex, self-weaving paths that display beautiful fluid trajectories when animated.
+                        </p>
+                        <div class="shape-stats">
+                            <div class="stat">
+                                <span class="stat-label">Vertices</span>
+                                <span class="stat-value" id="stat-vertices">16,200</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Complexity</span>
+                                <span class="stat-value" id="stat-complexity">High</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Dimension</span>
+                                <span class="stat-value">3D</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MATERIAL CUSTOMIZER SECTION -->
+        <section id="customizer" class="section customizer-section">
+            <div class="section-grid">
+                <div class="controls-column">
+                    <div class="section-header">
+                        <span class="section-number">02</span>
+                        <h2>Material Lab</h2>
+                        <p class="section-desc">Synthesize and project various digital materials onto the current shape. Control roughness, metalness, and light transmission.</p>
+                    </div>
+
+                    <!-- Material Selector Grid -->
+                    <div class="material-picker">
+                        <button class="material-btn active" data-material="neonGlass">
+                            <span class="mat-preview mat-glass"></span>
+                            <span class="mat-info">
+                                <span class="mat-name">Neon Glass</span>
+                                <span class="mat-desc">Physical glass with custom absorption</span>
+                            </span>
+                        </button>
+                        <button class="material-btn" data-material="liquidChrome">
+                            <span class="mat-preview mat-chrome"></span>
+                            <span class="mat-info">
+                                <span class="mat-name">Liquid Chrome</span>
+                                <span class="mat-desc">Maximum metalness and reflections</span>
+                            </span>
+                        </button>
+                        <button class="material-btn" data-material="cyberWireframe">
+                            <span class="mat-preview mat-wireframe"></span>
+                            <span class="mat-info">
+                                <span class="mat-name">Cyber Wireframe</span>
+                                <span class="mat-desc">Glowing vector network grid</span>
+                            </span>
+                        </button>
+                        <button class="material-btn" data-material="plasmaGlow">
+                            <span class="mat-preview mat-plasma"></span>
+                            <span class="mat-info">
+                                <span class="mat-name">Plasma Glow</span>
+                                <span class="mat-desc">Iridescent neon Fresnel lighting</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Fine-tune controls -->
+                    <div class="glass-card control-card">
+                        <div class="card-glow"></div>
+                        <h4 class="control-card-title"><i class="fa-solid fa-sliders"></i> Micro-Adjustment Panel</h4>
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span>Rotation Speed</span>
+                                <span class="slider-value" id="val-speed">1.0x</span>
+                            </div>
+                            <input type="range" id="slide-speed" min="0.1" max="3" step="0.1" value="1">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span>Glow Intensity</span>
+                                <span class="slider-value" id="val-glow">0.8</span>
+                            </div>
+                            <input type="range" id="slide-glow" min="0" max="2" step="0.1" value="0.8">
+                        </div>
+                    </div>
+                </div>
+                <!-- Spacing column for visual canvas placement -->
+                <div class="canvas-visual-column"></div>
+            </div>
+        </section>
+
+        <!-- 4. KINETIC RIPPLE SECTION -->
+        <section id="kinetic" class="section kinetic-section">
+            <div class="kinetic-wrapper">
+                <div class="section-header center-align">
+                    <span class="section-number">03</span>
+                    <h2>Kinetic Ripple Field</h2>
+                    <p class="section-desc max-width-p">Scroll or hover over the canvas below to trigger a mathematical ripple wave. Small instances of geometric bodies form a dynamic grid executing responsive physics.</p>
+                </div>
+                
+                <!-- The second Canvas for local kinetic grid -->
+                <div class="kinetic-canvas-container">
+                    <canvas id="kinetic-canvas"></canvas>
+                    <div class="interactive-overlay">
+                        <span class="overlay-indicator"><i class="fa-solid fa-wand-magic-sparkles"></i> Hover to Disrupt Grid</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER SECTION -->
+        <footer class="footer" id="footer">
+            <div class="footer-glow"></div>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fa-solid fa-shapes"></i></span>
+                        <span class="logo-text">GEOMETRY<span class="highlight">ODYSSEY</span></span>
+                    </div>
+                    <p class="footer-desc">
+                        A generative exploration of 3D objects, advanced shaders, and mathematical meshes. Built with performance, beauty, and smooth interactions in mind.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-dribbble"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-codepen"></i></a>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#lab">Laboratory</a></li>
+                        <li><a href="#customizer">Customizer</a></li>
+                        <li><a href="#kinetic">Kinetic Field</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Shape Synthesis Engine</h4>
+                    <p>Subscribe to receive updates on new 3D WebGL meshes, GSAP presets, and custom shader formulas.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Shape Synthesis Newsletter!');">
+                        <input type="email" placeholder="Enter cyber-address..." required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Geometry Odyssey. Engineered with GSAP & Three.js. All shapes mathematically computed.</p>
+                <p class="footer-meta">FPS: 60 | WebGL 2.0</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- CDNs for Three.js and GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
